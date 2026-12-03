@@ -1,32 +1,41 @@
 import { getProjectBySlug, projects } from "@/lib/data";
-import type { Screenshot } from "@/types";
-import { PhoneRow } from "./Phone";
+import { hostOf } from "./BrowserFrame";
+import { SiteView } from "./SiteView";
 
-/** Opening phones: one screen each from SayHello, 24Tabib and Peygham */
-const HERO_PICKS: { slug: string; screen: number }[] = [
-  { slug: "sayhello", screen: 1 },
+/** Opening picture: the newest site in a browser, with one screen each from 24Tabib and SayHello in front */
+const HERO_SITE = "afghanistan-statistics";
+const HERO_PHONES: { slug: string; screen: number }[] = [
   { slug: "24tabib", screen: 2 },
-  { slug: "peygham", screen: 4 },
+  { slug: "sayhello", screen: 1 },
 ];
+const HERO_SIZES = "(max-width: 1024px) 100vw, 600px";
 
 const NUMBER_WORDS = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
-function heroScreens(): { screens: Screenshot[]; alts: string[] } {
-  const picked = HERO_PICKS.flatMap(({ slug, screen }) => {
-    const project = getProjectBySlug(slug);
-    const shot = project?.screens?.[screen];
-    return project && shot ? [{ shot, alt: `${project.name}: ${shot.alt}` }] : [];
-  });
-  return { screens: picked.map((p) => p.shot), alts: picked.map((p) => p.alt) };
-}
-
-function downloadCount(): string {
-  const count = projects.filter((project) => project.downloadUrl).length;
+function inWords(count: number): string {
   return NUMBER_WORDS[count] ?? String(count);
 }
 
+function heroPhones() {
+  return HERO_PHONES.flatMap(({ slug, screen }) => {
+    const project = getProjectBySlug(slug);
+    const shot = project?.screens?.[screen];
+    return project && shot ? [{ screen: shot, alt: `${project.name}: ${shot.alt}`, name: project.name }] : [];
+  });
+}
+
+/** "Three are live on the web and two you can download today." from the projects themselves */
+function availability(): string {
+  const live = projects.filter((project) => project.liveUrl && !project.contribution).length;
+  const downloads = projects.filter((project) => project.downloadUrl).length;
+  return `${inWords(live)} are live on the web and ${inWords(downloads).toLowerCase()} you can download today.`;
+}
+
 export function Hero() {
-  const { screens, alts } = heroScreens();
+  const site = getProjectBySlug(HERO_SITE);
+  const phones = heroPhones();
+  const shown = [site?.name, ...phones.map((phone) => phone.name)].filter(Boolean).join(", ");
+
   return (
     <section
       aria-labelledby="hero-title"
@@ -41,7 +50,7 @@ export function Hero() {
           </span>
         </h1>
         <p className="mt-7 max-w-[40ch] text-[19px] leading-[1.55] text-[var(--ink-3)]">
-          Native Android and iOS apps, web platforms and small tools. {downloadCount()} of them you can download today.
+          Native Android and iOS apps, public data sites and small tools. {availability()}
         </p>
         <div className="mt-[26px] flex flex-wrap items-center gap-5">
           <a className="btn" href="#mobile">
@@ -52,7 +61,17 @@ export function Hero() {
           </a>
         </div>
       </div>
-      <PhoneRow screens={screens} alts={alts} label="Screens from SayHello, 24Tabib and Peygham" priority />
+      {site?.image && (
+        <SiteView
+          address={hostOf(site.liveUrl, site.name)}
+          src={site.image}
+          alt={`${site.name}: population by province on the map`}
+          sizes={HERO_SIZES}
+          phones={phones}
+          label={`Screens from ${shown}`}
+          priority
+        />
+      )}
     </section>
   );
 }

@@ -4,8 +4,8 @@ import { Fragment } from "react";
 export const LONG_NAME = 14;
 
 /**
- * A project name that may wrap only after "_" or "&", so "Find&Filter_Tenders-Afg"
- * breaks as "Find&Filter_ / Tenders-Afg" instead of inside a word.
+ * A project name that may wrap only after "_" or "&", so "Calculator_Android"
+ * breaks as "Calculator_ / Android" instead of inside a word.
  */
 export function BreakableName({ name }: { name: string }) {
   const parts = name.split(/(?<=[_&])/);

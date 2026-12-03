@@ -10,16 +10,16 @@ import { graph, projectsPageNodes } from "@/lib/structured-data";
 export const metadata: Metadata = pageMetadata({
   title: "Projects",
   description:
-    "Every project by Saeed Ahmad Malakzai: Android and iOS apps like 24Tabib, SayHello and Peygham, web platforms like Abaseen, and tools for Chrome, macOS and Android.",
+    "Every project by Saeed Ahmad Malakzai: the Android and iOS apps 24Tabib and SayHello, the public data sites Afghanistan Statistics and Geospatial Data and Rana, and smaller tools.",
   path: "/projects",
 });
 
 export default function ProjectsPage() {
-  const web = [...getShelf("web"), ...projects.filter((project) => project.contribution)];
+  const more = [...getShelf("tools"), ...projects.filter((project) => project.contribution)];
   const shelves = [
     { id: "mobile", title: "Mobile apps", note: "Android · iOS", items: getShelf("mobile") },
-    { id: "web", title: "Web platforms", note: "Live sites", items: web },
-    { id: "tools", title: "Tools", note: "Chrome · macOS · Android", items: getShelf("tools") },
+    { id: "web", title: "Web platforms", note: "Live sites", items: getShelf("web") },
+    { id: "more", title: "More work", note: "Tools · contribution", items: more },
   ];
 
   return (

@@ -8,6 +8,8 @@ const SECURITY_HEADERS = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+const REMOVED_PROJECTS = ["peygham", "abaseen", "kaar", "afghan-scholarships", "find-filter-tenders", "jobpulse"];
+
 const nextConfig: NextConfig = {
   // Web3Forms only accepts messages sent from the visitor's browser on its free plan, so the
   // contact form posts straight to it. Its access key is public by design: it can only send
@@ -19,9 +21,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
-  // Kaar.af was renamed Abaseen on 2026-11-08; keep the old project address working.
+  // Projects taken off the site on 2026-12-03: their old addresses lead to the list of projects.
+  // Not permanent, so an address works again at once if its project comes back.
   async redirects() {
-    return [{ source: "/projects/kaar", destination: "/projects/abaseen", permanent: true }];
+    return REMOVED_PROJECTS.map((slug) => ({ source: `/projects/${slug}`, destination: "/projects", permanent: false }));
   },
 };
 

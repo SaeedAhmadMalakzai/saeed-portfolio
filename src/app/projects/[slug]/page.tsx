@@ -6,6 +6,7 @@ import { getNextProject, getProjectBySlug, getStageScreens, projects } from "@/l
 import { BreakableName, LONG_NAME } from "@/components/showcase/BreakableName";
 import { BrowserFrame, BrowserShot, ScrollingPage, hostOf } from "@/components/showcase/BrowserFrame";
 import { Phone, PhoneRow } from "@/components/showcase/Phone";
+import { SiteView } from "@/components/showcase/SiteView";
 import { StatusPill } from "@/components/showcase/StatusPill";
 import { OutLink, primaryLink, secondaryLinks } from "@/components/showcase/links";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -58,6 +59,22 @@ function Stage({ project }: { project: Project }) {
         <BrowserFrame address={address} hint="Scroll inside">
           <ScrollingPage src={project.fullImage} alt={`${project.name}, the whole home page`} />
         </BrowserFrame>
+      </div>
+    );
+  }
+  // A live site without a full-page capture: its cover in the frame, its other pages under "Screens"
+  if (project.image && project.liveUrl) {
+    return (
+      <div className="pt-12">
+        <SiteView
+          address={address}
+          src={project.image}
+          alt={`${project.name} in a browser`}
+          sizes="(max-width: 1280px) 100vw, 1184px"
+          phones={project.phone ? [{ screen: project.phone }] : []}
+          label={`${project.name} on a computer and on a phone`}
+          priority
+        />
       </div>
     );
   }
@@ -137,7 +154,8 @@ function Screens({ project }: { project: Project }) {
 function NextProject({ project }: { project: Project }) {
   const next = getNextProject(project.slug);
   const phones = getStageScreens(next).slice(0, 2);
-  const preview = next.gallery?.[0];
+  // A live site is shown by its cover in a browser frame; a window or popup by its first screenshot
+  const preview = next.liveUrl ? undefined : next.gallery?.[0];
 
   return (
     <Link

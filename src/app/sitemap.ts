@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: LAST_MODIFIED,
     changeFrequency: "monthly" as const,
     priority: 1,
-    images: [absoluteUrl("/og.jpg"), absoluteUrl("/images/saeed-illustration.jpg")],
+    images: [absoluteUrl("/og.jpg")],
   };
   const projectsPage = {
     url: absoluteUrl("/projects"),

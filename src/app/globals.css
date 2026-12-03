@@ -182,6 +182,35 @@ body {
     background: var(--rule);
   }
 
+  /* A site in its browser frame. Phones stand in front of its lower left corner and hang below
+     the frame; every size is a share of the frame's width, so the picture keeps its shape. */
+  .site-view {
+    position: relative;
+    /* As a grid item it may be narrower than its address bar's text, which then ends in "…" */
+    min-width: 0;
+  }
+  .site-view.has-phones {
+    padding-bottom: 19%;
+  }
+  .site-view-phones {
+    position: absolute;
+    inset-inline: 5%;
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 3%;
+  }
+  .site-view-phones .phone {
+    flex: 0 0 25%;
+    border-width: 6px;
+    border-radius: 16% / 7.4%;
+    /* A white edge, so the black bezel stays clear of the screenshot behind it */
+    box-shadow: 0 0 0 4px var(--paper);
+  }
+  .site-view-phones .phone:nth-child(2) {
+    margin-bottom: 7%;
+  }
+
   /* A screenshot that is not a phone: a thin rule, no background */
   .shot {
     display: block;
@@ -206,24 +235,31 @@ body {
     line-height: 1;
   }
 
-  /* Fixed-height picture area of a tile: phones or a screenshot, centred */
+  /* Picture area of a tile that is not a browser frame. It has a browser frame's shape (a 16:10
+     picture under a 34px bar), so phones and browser frames in one row end on the same line. */
   .media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    margin-top: 34px;
+  }
+  .media-fit {
+    position: absolute;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 14px;
-    height: 300px;
   }
-  .media .phone {
+  .media-fit .phone {
     height: 100%;
     border-width: 6px;
     border-radius: 24px;
   }
-  .media .phone img {
+  .media-fit .phone img {
     width: auto;
     height: 100%;
   }
-  .media .shot {
+  .media-fit .shot {
     width: auto;
     height: auto;
     max-width: 100%;

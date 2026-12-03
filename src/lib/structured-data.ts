@@ -30,7 +30,6 @@ export function personNode(): Node {
     jobTitle: profile.title,
     description: profile.bio,
     url: SITE_URL,
-    image: profile.avatar ? absoluteUrl(profile.avatar) : undefined,
     email: `mailto:${profile.email}`,
     address: { "@type": "PostalAddress", addressLocality: "Kabul", addressCountry: "AF" },
     alumniOf: education.map((item) => ({

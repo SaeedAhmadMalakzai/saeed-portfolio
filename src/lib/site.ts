@@ -6,10 +6,10 @@ export const SITE_URL = "https://saeedmalakzai.vercel.app";
 export const SITE_TITLE = `${profile.name}: Android, iOS and Web Developer in Kabul`;
 
 export const SITE_DESCRIPTION =
-  "Saeed Ahmad Malakzai is a full-stack and mobile developer in Kabul, Afghanistan, building Android and iOS apps, web platforms and tools like 24Tabib and SayHello.";
+  "Saeed Ahmad Malakzai is a full-stack and mobile developer in Kabul, Afghanistan. He builds Android and iOS apps like 24Tabib and SayHello, and public data sites like Afghanistan Statistics and Geospatial Data and Rana.";
 
 /** The day the site's content last changed, given to search engines in the sitemap and structured data */
-export const CONTENT_UPDATED = "2026-11-07";
+export const CONTENT_UPDATED = "2026-12-03";
 
 /** The share picture used when a page has none of its own */
 export const DEFAULT_SHARE_IMAGE = { url: "/og.jpg", width: 1200, height: 630 };

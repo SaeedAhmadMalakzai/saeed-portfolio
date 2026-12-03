@@ -8,7 +8,7 @@ import { MediaPhones } from "./Phone";
 import { StatusPill } from "./StatusPill";
 import { OutLink, tileLink } from "./links";
 
-const TILE_SIZES = "(max-width: 720px) 100vw, 400px";
+const TILE_SIZES = "(max-width: 720px) 100vw, 600px";
 const PHONES_ON_A_TILE = 2;
 
 /** The picture at the top of a tile, shaped by what the project is */
@@ -16,21 +16,33 @@ function TileMedia({ project }: { project: Project }) {
   if (project.screens?.length) {
     return (
       <div className="media">
-        <MediaPhones screens={getStageScreens(project).slice(0, PHONES_ON_A_TILE)} />
+        <div className="media-fit">
+          <MediaPhones screens={getStageScreens(project).slice(0, PHONES_ON_A_TILE)} />
+        </div>
       </div>
+    );
+  }
+  // A live site shows its cover in a browser frame; its gallery holds further pages for the project page
+  if (project.image && project.liveUrl) {
+    return (
+      <BrowserFrame address={hostOf(project.liveUrl, project.name)}>
+        <BrowserShot src={project.image} alt={`${project.name} in a browser`} sizes={TILE_SIZES} />
+      </BrowserFrame>
     );
   }
   const first = project.gallery?.[0];
   if (first) {
     return (
       <div className="media">
-        <Image src={first.src} alt={first.alt} width={first.width} height={first.height} sizes={TILE_SIZES} className="shot" />
+        <div className="media-fit">
+          <Image src={first.src} alt={first.alt} width={first.width} height={first.height} sizes={TILE_SIZES} className="shot" />
+        </div>
       </div>
     );
   }
   if (!project.image) return null;
   return (
-    <BrowserFrame address={hostOf(project.liveUrl, project.name)}>
+    <BrowserFrame address={project.name}>
       <BrowserShot src={project.image} alt={`${project.name} home page`} sizes={TILE_SIZES} />
     </BrowserFrame>
   );
@@ -46,7 +58,7 @@ export function ProjectTile({ project }: Props) {
   const action = tileLink(project);
 
   return (
-    <article>
+    <article className="min-w-0">
       <Link href={href} tabIndex={-1} aria-hidden className="block">
         <TileMedia project={project} />
       </Link>

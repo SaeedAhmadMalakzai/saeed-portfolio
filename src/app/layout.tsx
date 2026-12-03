@@ -51,8 +51,9 @@ export const metadata: Metadata = {
     "Next.js developer",
     "24Tabib",
     "SayHello",
-    "Peygham",
-    "Abaseen",
+    "Afghanistan statistics map",
+    "Afghanistan open data",
+    "Rana disaster and aid data",
   ],
   robots: {
     index: true,

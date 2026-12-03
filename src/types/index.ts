@@ -34,7 +34,7 @@ export interface ProjectFact {
 /** How search engines and AI assistants should read a project (schema.org) */
 export interface ProjectApp {
   type: "MobileApplication" | "WebApplication" | "SoftwareApplication" | "WebSite";
-  /** e.g. "Android, iOS", "Chrome", "macOS", "Web" */
+  /** e.g. "Android, iOS", "Android", "Web" */
   operatingSystem: string;
   /** One of schema.org's application categories, e.g. "HealthApplication" */
   category: string;
@@ -62,8 +62,10 @@ export interface Project {
   screens?: Screenshot[];
   /** Indexes into `screens` for the home band and the project page stage */
   stage?: number[];
-  /** Landscape or panel screenshots (desktop windows, extension popups) */
+  /** Landscape screenshots: other pages of a site, desktop windows */
   gallery?: Screenshot[];
+  /** A website as it looks on a phone, stood in front of its browser frame */
+  phone?: Screenshot;
   tags: string[];
   liveUrl?: string;
   repoUrl?: string;
@@ -104,7 +106,6 @@ export interface Profile {
   phone?: string;
   location: string;
   githubUsername: string;
-  avatar?: string;
 }
 
 export interface ContactFormData {
